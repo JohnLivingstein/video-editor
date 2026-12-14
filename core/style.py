@@ -58,7 +58,7 @@ SCHEMA = {
     "zoom": {"enabled": bool, "max_zoom": NUM, "ease_s": NUM,
              "scaling": ["nearest", "bilinear", "bicubic"]},
     "callouts": {
-        "enabled": bool, "font": str, "font_size": int,
+        "enabled": bool, "font": str, "font_weight": str, "font_size": int,
         "color": _color, "outline_color": _color, "outline_px": NUM,
         "position": ["top-center", "center", "bottom-center"],
         "max_lines": int, "max_words_per_line": int,

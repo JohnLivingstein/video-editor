@@ -18,14 +18,17 @@ weren't reachable from the cloud session). So:
   `doctor`, Tesseract detection on Windows, and the Whisper speed test (the cloud
   session couldn't download the model). Expect to fix small things on first run.
 
-## Open questions for the user (asked, not yet answered)
+## Answers from the user (Dec 14)
 
-1. Experience level (SPEC section 0 still has the placeholder). Until answered: treat
-   as beginner and explain every command.
-2. Callout font file name (SPEC section 5 placeholder). Profile currently says
-   `fonts/REPLACE_ME.ttf`; `check-style` warns about it. Needed by Phase 5.
-3. Where to keep building: a Claude Code session on the Windows PC (recommended -
-   phases 2-6 need Filmora, the AMD GPU and real recordings) or keep going in the cloud.
+1. **Experience: beginner with Python.** Explain every command before running it.
+2. **Callout font: Rubik.** Downloaded from Google Fonts (open license, see
+   `fonts/Rubik-OFL.txt`) as `fonts/Rubik.ttf`. It is a variable font, so the profile
+   has `callouts.font_weight` (set to Bold - my pick, confirm in Phase 5). Note: plain
+   Rubik is not a pixel font although style.md says "white pixel font"; if the user
+   meant a variant such as "Rubik Pixels", swap the file and `callouts.font`.
+3. **Building continues in a Claude Code session on the Windows PC.** First job there:
+   run `setup.ps1` and `python pipeline.py doctor`, fix whatever breaks, get the OK
+   for Phase 1, then start Phase 2.
 
 ## Decisions
 

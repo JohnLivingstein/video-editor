@@ -47,7 +47,8 @@ zoom:
 
 callouts:
   enabled: true
-  font: fonts/REPLACE_ME.ttf   # <- put your pixel font in fonts/ and set its file name here
+  font: fonts/Rubik.ttf
+  font_weight: Bold        # Rubik has: Light, Regular, Medium, SemiBold, Bold, ExtraBold, Black
   font_size: 64
   color: "#FFFFFF"
   outline_color: "#000000"
