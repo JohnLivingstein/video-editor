@@ -1,0 +1,61 @@
+# Global settings for the whole pipeline.
+# Editorial choices (pacing, zoom strength, fonts...) do NOT belong here:
+# they live in styles/<name>/config.yaml.
+
+default_style: mushypolter-longform
+
+# Folders, relative to this file. Change only if you move things.
+paths:
+  inbox: 1_inbox
+  processing: 2_processing
+  output: 3_output
+  archive: 4_archive
+  failed: failed
+  styles: styles
+  fonts: fonts
+  animator: animator
+
+# Programs. A bare name means "find it on PATH"; otherwise give the full path,
+# e.g. tesseract: "C:/Program Files/Tesseract-OCR/tesseract.exe"
+tools:
+  ffmpeg: ffmpeg
+  ffprobe: ffprobe
+  tesseract: tesseract
+  node: node
+
+# OBS audio tracks (1 = first track in the file)
+recording:
+  mic_track: 1
+  game_track: 2
+
+whisper:
+  backend: faster-whisper   # runs on the CPU, so it works with an AMD GPU
+  model: small.en           # bigger = more accurate but slower: base.en, small.en, medium.en
+  device: cpu
+  compute_type: int8
+  vad: true                 # skip silences so Whisper can't invent text in them
+  # Whisper copies the style of this hint. Writing fillers in it makes it keep them.
+  filler_prompt: "Umm, uh, so, like, okay... let me, let me think. Hmm."
+
+ocr:
+  engine: tesseract
+
+claude:
+  model: claude-sonnet-5-5
+  max_retries: 3
+
+frames:                     # frames sent to Claude for the cut list
+  every_s: 10
+  width: 512
+  max_frames: 120
+
+watcher:
+  stable_seconds: 60        # job starts when READY exists and size is unchanged this long
+
+preflight:
+  disk_space_multiplier: 3  # need free space of 3x the recordings' size
+
+animator:
+  mp4_background: "#00B140" # solid background for MP4 exports of animations
+
+keep_work: false            # false = delete 2_processing/<job>/work/ after a successful run

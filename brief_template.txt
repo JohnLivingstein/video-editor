@@ -1,0 +1,6 @@
+style: mushypolter-longform
+target_length: 14m
+premise: my fans must kill a time traveler; every failed attempt kills one fan
+keep: the argument about the rules around the blood experiment
+cut: the first false start of the intro
+notes: free text

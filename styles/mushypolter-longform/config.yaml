@@ -1,0 +1,66 @@
+# Style profile: mushypolter-longform
+# Every number the edit depends on lives here, so a new style = a new folder, not new code.
+# Check this file any time with:  python pipeline.py check-style mushypolter-longform
+
+format:
+  width: 1920
+  height: 1080
+  fps: 60                  # a number, or "source" to match the recording
+
+pacing:
+  new_thing_every_s: [3, 5]   # target: a message, action or cut every 3-5 s
+
+silence:
+  threshold_db: -35        # mic quieter than this counts as silence
+  min_duration_s: 0.5      # ...if it lasts at least this long
+
+cuts:
+  padding_ms: 80           # breathing room kept around each cut
+  audio_fade_ms: 10        # tiny fade at every cut so there are no clicks
+  keep_setup_s: 1.5        # dead air kept before an action so viewers see the setup
+
+audio:
+  game_volume: 0.35        # game track level in the mix (1.0 = as recorded)
+  ducking:
+    enabled: false         # lower the game while I talk
+    amount_db: -8
+
+matching:
+  unsure_below: 70         # screenshot-to-narration match score (0-100) below this = "unsure"
+
+overlay:                   # the Discord screenshots
+  position: upper-center   # centered in the upper half of the frame
+  max_width_pct: 60        # widest a screenshot may be, as % of frame width
+  animation: pop-in        # default animation (a fixed Remotion component)
+  animation_params:
+    in_s: 0.25
+    bounce: 0.1
+    out_s: 0.2
+  hold_after_read_s: 1.0   # stays this long after I finish reading
+  min_duration_s: 2.0
+
+zoom:
+  enabled: true
+  max_zoom: 2.0
+  ease_s: 0.3
+  scaling: nearest         # nearest-neighbor keeps pixel art sharp
+
+callouts:
+  enabled: true
+  font: fonts/REPLACE_ME.ttf   # <- put your pixel font in fonts/ and set its file name here
+  font_size: 64
+  color: "#FFFFFF"
+  outline_color: "#000000"
+  outline_px: 8
+  position: top-center
+  max_lines: 4
+  max_words_per_line: 6
+
+chapters:
+  enabled: true
+
+filmora_export:
+  enabled: true
+
+claude:
+  cutlist_model: null      # null = use the model from the global config.yaml

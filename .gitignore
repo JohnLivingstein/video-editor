@@ -1,0 +1,16 @@
+# Secrets and local environment
+.env
+.venv/
+__pycache__/
+models/
+node_modules/
+
+# Job data never goes in git (videos are huge and private)
+1_inbox/*
+2_processing/*
+3_output/*
+4_archive/*
+failed/*
+animate/in/*
+animate/out/*
+!**/.gitkeep

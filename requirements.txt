@@ -1,0 +1,9 @@
+# Pinned versions (SPEC section 7). Install with: pip install -r requirements.txt
+PyYAML==6.0.4
+python-dotenv==1.2.4
+anthropic==2.20.0
+RapidFuzz==3.14.7
+faster-whisper==1.2.1
+pytesseract==0.3.13
+pillow==13.0.0
+numpy==2.5.5
